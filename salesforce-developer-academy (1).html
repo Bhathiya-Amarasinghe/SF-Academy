@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Salesforce Developer Academy — a 12-week learning programme from Salesforce fundamentals to AI-powered development.">
+  <title>Salesforce Developer Academy | Course Curriculum</title>
+  <style>
+    :root {
+      --navy: #10243a;
+      --blue: #1769aa;
+      --blue-soft: #eaf4fc;
+      --cyan: #16a6b6;
+      --green: #16845b;
+      --green-soft: #eaf7f0;
+      --ink: #243447;
+      --muted: #637487;
+      --line: #dce5ed;
+      --surface: #ffffff;
+      --bg: #f4f7fb;
+      --shadow: 0 12px 32px rgba(16,36,58,.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hero {
+      color: white; padding: 64px 22px 58px;
+      background: radial-gradient(circle at 85% 20%, rgba(22,166,182,.35), transparent 28%),
+                  linear-gradient(125deg, #10243a 0%, #174b76 58%, #1769aa 100%);
+    }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.24);
+      font-size: .78rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase;
+    }
+    h1 { margin: 18px 0 12px; font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: 1.08; letter-spacing: -.04em; }
+    .hero p { max-width: 760px; color: rgba(255,255,255,.86); font-size: 1.12rem; margin: 0; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .hero-meta span { border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.1); padding: 8px 13px; border-radius: 10px; font-size: .9rem; }
+    .layout { display: grid; grid-template-columns: 245px minmax(0,1fr); gap: 28px; padding: 34px 0 70px; align-items: start; }
+    aside {
+      position: sticky; top: 18px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    }
+    aside strong { display: block; margin-bottom: 12px; color: var(--navy); }
+    aside a { display: block; color: var(--muted); padding: 7px 9px; border-radius: 8px; font-size: .92rem; }
+    aside a:hover { background: var(--blue-soft); color: var(--blue); text-decoration: none; }
+    main { min-width: 0; }
+    section { scroll-margin-top: 20px; margin-bottom: 28px; }
+    .panel, .module, .info-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .panel { padding: 28px; }
+    h2 { color: var(--navy); font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.2; margin: 0 0 12px; letter-spacing: -.025em; }
+    h3 { color: var(--navy); margin: 0 0 10px; font-size: 1.16rem; }
+    h4 { margin: 0 0 8px; color: var(--navy); }
+    p { margin: 8px 0 14px; }
+    .muted { color: var(--muted); }
+    .level-heading {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      padding: 25px 28px; border-radius: var(--radius); color: white; margin-bottom: 16px;
+      background: linear-gradient(115deg, #126a9d, #174b76);
+    }
+    .level-heading.level-two { background: linear-gradient(115deg, #087b78, #145b69); }
+    .level-heading h2 { color: white; margin: 0 0 5px; }
+    .level-heading p { margin: 0; color: rgba(255,255,255,.85); }
+    .level-tag { white-space: nowrap; padding: 7px 11px; border-radius: 999px; background: rgba(255,255,255,.16); font-size: .82rem; font-weight: 700; }
+    .module { margin-bottom: 15px; overflow: hidden; }
+    .module-head { display: flex; align-items: flex-start; gap: 15px; padding: 21px 23px 14px; }
+    .module-number {
+      flex: 0 0 42px; height: 42px; display: grid; place-items: center; border-radius: 12px;
+      color: var(--blue); background: var(--blue-soft); font-weight: 800;
+    }
+    .level-two-wrap .module-number { color: var(--green); background: var(--green-soft); }
+    .module-title { flex: 1; }
+    .module-title h3 { margin: 0 0 3px; }
+    .week { color: var(--muted); font-size: .86rem; font-weight: 650; }
+    .module-body { padding: 0 23px 22px 80px; }
+    .topic-list { margin: 8px 0 16px; padding-left: 20px; columns: 2; column-gap: 34px; }
+    .topic-list li { padding: 3px 0; break-inside: avoid; }
+    .practice {
+      border-left: 3px solid var(--cyan); background: #f0f9fa; padding: 13px 16px;
+      border-radius: 0 10px 10px 0; margin-top: 10px;
+    }
+    .practice strong { color: #126c78; }
+    .project {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; padding: 25px;
+      border: 1px solid var(--line); border-radius: var(--radius); background: white; box-shadow: var(--shadow);
+    }
+    .project-label { display: inline-block; color: var(--green); background: var(--green-soft); padding: 5px 10px; border-radius: 999px; font-size: .78rem; font-weight: 800; }
+    .project ul { margin: 10px 0 0; padding-left: 20px; }
+    .project li { margin: 4px 0; }
+    .project-side { background: #f3f8fc; border-radius: 13px; padding: 18px; }
+    .tool-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; margin-top: 16px; }
+    .tool { border: 1px solid var(--line); border-radius: 13px; padding: 17px; background: white; }
+    .tool p { color: var(--muted); font-size: .91rem; margin-bottom: 8px; }
+    .tool a { font-size: .88rem; font-weight: 700; }
+    .two-col { display: grid; grid-template-columns: repeat(2,1fr); gap: 15px; }
+    .info-card { padding: 21px; box-shadow: none; }
+    .info-card ul { margin: 8px 0 0; padding-left: 19px; }
+    .assessment { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .assessment th, .assessment td { text-align: left; padding: 12px 13px; border-bottom: 1px solid var(--line); }
+    .assessment th { color: var(--navy); background: #f3f7fb; }
+    .assessment td:last-child, .assessment th:last-child { text-align: right; white-space: nowrap; }
+    .total { font-weight: 800; color: var(--navy); }
+    .footer { background: var(--navy); color: rgba(255,255,255,.8); padding: 28px 20px; text-align: center; font-size: .9rem; }
+    .footer strong { color: white; }
+    .small-note { font-size: .88rem; color: var(--muted); }
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; }
+      aside nav { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px 8px; }
+      .topic-list { columns: 1; }
+    }
+    @media (max-width: 620px) {
+      .hero { padding: 48px 0; }
+      .level-heading { align-items: flex-start; flex-direction: column; }
+      .module-body { padding-left: 23px; }
+      .project, .two-col, .tool-list { grid-template-columns: 1fr; }
+      .panel { padding: 21px; }
+      .assessment th, .assessment td { padding: 10px 8px; font-size: .9rem; }
+    }
+    @media print {
+      body { background: white; }
+      .hero { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      aside { display: none; }
+      .layout { display: block; }
+      .panel, .module, .project { box-shadow: none; break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">12-week coaching programme</span>
+      <h1>Salesforce Developer Academy</h1>
+      <p>From Salesforce Fundamentals to AI-Powered Development. Learn the platform, build real applications, and develop responsibly with modern AI coding agents.</p>
+      <div class="hero-meta">
+        <span>2 levels</span><span>12 modules</span><span>24 suggested sessions</span><span>Practical project-based learning</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <aside>
+      <strong>Course navigation</strong>
+      <nav>
+        <a href="#overview">Programme overview</a>
+        <a href="#level-one">Level 1</a>
+        <a href="#level-one-project">Level 1 project</a>
+        <a href="#level-two">Level 2</a>
+        <a href="#tools">AI tools</a>
+        <a href="#final-project">Final project</a>
+        <a href="#assessment">Assessment</a>
+        <a href="#outcomes">Learning outcomes</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="overview" class="panel">
+        <h2>Programme overview</h2>
+        <p>This programme is designed to take learners from foundational Salesforce knowledge to practical, AI-assisted Salesforce development. It combines platform configuration, Apex, SOQL, Lightning Web Components (LWC), source control, integrations and responsible use of AI coding agents.</p>
+        <div class="two-col">
+          <div class="info-card">
+            <h3>Level 1 — Fundamentals & Development</h3>
+            <p class="muted">Weeks 1–6 · Beginner</p>
+            <p>Build a strong foundation in Salesforce administration, declarative automation and core development skills.</p>
+          </div>
+          <div class="info-card">
+            <h3>Level 2 — AI-Powered Development</h3>
+            <p class="muted">Weeks 7–12 · Intermediate</p>
+            <p>Use professional development workflows and AI agents to plan, implement, test and review Salesforce solutions.</p>
+          </div>
+        </div>
+        <p class="small-note"><strong>Suggested delivery:</strong> Two live sessions per week, 1.5–2 hours per session, supported by weekly homework, guided labs and code reviews. Adjust the pace to suit the cohort.</p>
+      </section>
+
+      <section id="level-one">
+        <div class="level-heading">
+          <div><h2>Level 1 — Salesforce Fundamentals & Development</h2><p>Beginner level · Weeks 1–6</p></div>
+          <span class="level-tag">6 modules</span>
+        </div>
+
+        <article class="module">
+          <div class="module-head"><div class="module-number">01</div><div class="module-title"><h3>Introduction to Salesforce</h3><div class="week">Week 1</div></div></div>
+          <div class="module-body">
+            <p class="muted">Understand the Salesforce platform, its ecosystem and the core concepts behind CRM applications.</p>
+            <ol class="topic-list">
+              <li>What is Salesforce? CRM concepts and cloud computing</li>
+              <li>Salesforce ecosystem and cloud products</li>
+              <li>Salesforce architecture and multi-tenant architecture</li>
+              <li>Developer orgs, sandboxes and production environments</li>
+              <li>Salesforce UI, navigation, Setup and App Launcher</li>
+            </ol>
+            <div class="practice"><strong>Practical lab:</strong> Create a Salesforce Developer environment, explore Setup, create a custom app and inspect standard objects such as Account, Contact and Opportunity.</div>
+          </div>
+        </article>
+
+        <article class="module">
+          <div class="module-head"><div class="module-number">02</div><div class="module-title"><h3>Salesforce Administration & Configuration</h3><div class="week">Week 2</div></div></div>
+          <div class="module-body">
+            <p class="muted">Learn how to configure Salesforce applications using clicks rather than code.</p>
+            <ol class="topic-list">
+              <li>Standard objects and custom objects</li>
+              <li>Fields, data types and field dependencies</li>
+              <li>Lookup and master-detail relationships</li>
+              <li>Page layouts and Lightning record pages</li>
+              <li>Profiles, roles and permission sets</li>
+              <li>Validation rules and formula fields</li>
+              <li>Flow Builder: screen and record-triggered flows</li>
+            </ol>
+            <div class="practice"><strong>Practical lab:</strong> Build a Student Management app with Student, Course and Enrollment records, validation rules, permissions and a basic flow.</div>
+          </div>
+        </article>
+
+        <article class="module">
+          <div class="module-head"><div class="module-number">03</div><div class="module-title"><h3>Salesforce Development Fundamentals — Apex</h3><div class="week">Week 3</div></div></div>
+          <div class="module-body">
+            <p class="muted">Introduce object-oriented programming and the Apex language.</p>
+            <ol class="topic-list">
+              <li>Introduction to Apex and execution context</li>
+              <li>Variables, data types and operators</li>
+              <li>Conditional statements and loops</li>
+              <li>Classes, objects, constructors and methods</li>
+              <li>Collections: List, Set and Map</li>
+              <li>Exception handling and debugging</li>
+            </ol>
+            <div class="practice"><strong>Practical lab:</strong> Write Apex classes and reusable methods, process collections and implement simple business logic.</div>
+          </div>
+        </article>
+
+        <article class="module">
+          <div class="module-head"><div class="module-number">04</div><div class="module-title"><h3>Salesforce Database, SOQL & DML</h3><div class="week">Week 4</div></div></div>
+          <div class="module-body">
+            <p class="muted">Work with Salesforce records and understand how Apex interacts with the platform database.</p>
+            <ol class="topic-list">
+              <li>Salesforce data model and relationships</li>
+              <li>SOQL fundamentals and filtering</li>
+              <li>SOSL fundamentals</li>
+              <li>DML operations: insert, update, delete and upsert</li>
+              <li>Parent-to-child and child-to-parent queries</li>
+              <li>Governor limits and bulk-processing concepts</li>
+            </ol>
+            <div class="practice"><strong>Practical lab:</strong> Retrieve Account and Contact records, write relationship queries and perform record operations using Apex.</div>
+          </div>
+        </article>
+
+        <article class="module">
+          <div class="module-head"><div class="module-number">05</div><div class="module-title"><h3>Lightning Web Components (LWC)</h3><div class="week">Week 5</div></div></div>
+          <div class="module-body">
+            <p class="muted">Build modern user interfaces for Salesforce using web standards.</p>
+            <ol class="topic-list">
+              <li>Introduction to LWC and component architecture</li>
+              <li>HTML, CSS and JavaScript essentials</li>
+              <li>LWC project structure and component lifecycle</li>
+              <li>Properties, decorators and reactive data</li>
+              <li>Events and parent-child communication</li>
+              <li>Calling Apex from LWC</li>
+              <li>Wire service and imperative Apex</li>
+            </ol>
+            <div class="practice"><strong>Practical lab:</strong> Build an LWC to display Account records, create a record-entry form and connect the component to Apex.</div>
+          </div>
+        </article>
+
+        <article class="module">
+          <div class="module-head"><div class="module-number">06</div><div class="module-title"><h3>Testing, Debugging, CLI & Deployment</h3><div class="week">Week 6</div></div></div>
+          <div class="module-body">
+            <p class="muted">Learn the development lifecycle and the quality practices expected in Salesforce projects.</p>
+            <ol class="topic-list">
+              <li>Apex test classes and test data</li>
+              <li>Assertions and code coverage</li>
+              <li>Debug logs and troubleshooting</li>
+              <li>Salesforce CLI and VS Code setup</li>
+              <li>Metadata retrieve and deploy workflows</li>
+              <li>Change management and deployment basics</li>
+            </ol>
+            <div class="practice"><strong>Practical lab:</strong> Write tests for an Apex service, inspect debug logs, retrieve metadata and deploy a change to a target org.</div>
+          </div>
+        </article>
+      </section>
+
+      <section id="level-one-project">
+        <div class="project">
+          <div>
+            <span class="project-label">Level 1 completion project</span>
+            <h2 style="margin-top:12px">Student Management System</h2>
+            <p>Build a Salesforce application to manage students, courses and enrolments. This project brings together configuration, automation, Apex, SOQL and LWC.</p>
+            <ul>
+              <li>Student, Course and Enrollment custom objects</li>
+              <li>Relationships, fields and validation rules</li>
+              <li>Student registration LWC form</li>
+              <li>Apex classes for business logic</li>
+              <li>Record-triggered or screen flow automation</li>
+              <li>Reports, dashboard and basic permissions</li>
+              <li>Test classes and deployment</li>
+            </ul>
+          </div>
+          <div class="project-side">
+            <h3>Expected deliverables</h3>
+            <ul>
+              <li>Working Salesforce application</li>
+              <li>Source code and metadata</li>
+              <li>Test evidence</li>
+              <li>Short project demonstration</li>
+              <li>README with setup instructions</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="level-two" class="level-two-wrap">
+        <div class="level-heading level-two">
+          <div><h2>Level 2 — Intermediate Salesforce Development with AI Agents</h2><p>Intermediate level · Weeks 7–12</p></div>
+          <span class="level-tag">6 modules</span>
+        </div>
+
+        <article class="module">
+          <div class="module-head"><div class="module-number">07</div><div class="module-title"><h3>Modern Salesforce Development Environment</h3><div class="week">Week 7</div></div></div>
+          <div class="module-body">
+            <p class="muted">Adopt a source-driven development workflow similar to those used by professional Salesforce teams.</p>
+            <ol class="topic-list">
+              <li>Salesforce DX concepts and project structure</li>
+              <li>Salesforce CLI commands and org authorisation</li>
+              <li>VS Code and Salesforce extensions</li>
+              <li>Git and GitHub fundamentals</li>
+              <li>Branches, commits and pull requests</li>
+              <li>Metadata deployment strategies</li>
+            </ol>
+            <div class="practice"><strong>Practical lab:</strong> Create an SFDX project, connect a development org, retrieve metadata, create a Git branch and submit a pull request.</div>
+          </div>
+        </article>
+
+        <article class="module">
+          <div class="module-head"><div class="module-number">08</div><div class="module-title"><h3>AI Coding Agents & Vibe Coding</h3><div class="week">Week 8</div></div></div>
+          <div class="module-body">
+            <p class="muted">Understand how to collaborate with AI coding tools while retaining engineering ownership.</p>
+            <ol class="topic-list">
+              <li>Vibe coding: opportunities, risks and limitations</li>
+              <li>AI assistants versus agentic coding tools</li>
+              <li>Prompt engineering for Salesforce development</li>
+              <li>Generating Apex classes and triggers with agents</li>
+              <li>Generating LWC components with agents</li>
+              <li>AI-assisted debugging and test generation</li>
+              <li>Reviewing, validating and improving generated code</li>
+            </ol>
+            <div class="practice"><strong>Practical lab:</strong> Ask an AI agent to create an Apex service and an LWC, generate tests, resolve a deliberately introduced error and explain the changes made.</div>
+          </div>
+        </article>
+
+        <article class="module">
+          <div class="module-head"><div class="module-number">09</div><div class="module-title"><h3>Advanced Apex & LWC Development</h3><div class="week">Week 9</div></div></div>
+          <div class="module-body">
+            <p class="muted">Apply scalable, maintainable and secure development patterns.</p>
+            <ol class="topic-list">
+              <li>Apex best practices and bulkification</li>
+              <li>Governor-limit-aware design</li>
+              <li>Triggers and handler patterns</li>
+              <li>Queueable, Batch and Scheduled Apex</li>
+              <li>Advanced LWC patterns and Lightning Data Service</li>
+              <li>Error handling and user feedback</li>
+              <li>CRUD, FLS and record-level sharing</li>
+            </ol>
+            <div class="practice"><strong>Practical lab:</strong> Implement a bulkified service, process work asynchronously, build a reusable LWC and review security using a checklist.</div>
+          </div>
+        </article>
+
+        <article class="module">
+          <div class="module-head"><div class="module-number">10</div><div class="module-title"><h3>Agentic Development Workflow</h3><div class="week">Week 10</div></div></div>
+          <div class="module-body">
+            <p class="muted">Use agents as structured development collaborators rather than one-shot code generators.</p>
+            <ol class="topic-list">
+              <li>Agentic development concepts and task planning</li>
+              <li>Breaking requirements into implementation tasks</li>
+              <li>Repository and codebase analysis</li>
+              <li>Agent instructions and project context files</li>
+              <li>Multi-file implementation and refactoring</li>
+              <li>AI-assisted code review</li>
+              <li>Test execution and validation workflows</li>
+            </ol>
+            <div class="practice"><strong>Practical lab:</strong> Give an agent a Case Management requirement. Have it analyse the repository, propose a plan, implement selected changes and run tests. Students inspect and explain every change.</div>
+          </div>
+        </article>
+
+        <article class="module">
+          <div class="module-head"><div class="module-number">11</div><div class="module-title"><h3>Salesforce Integration & Modern AI Features</h3><div class="week">Week 11</div></div></div>
+          <div class="module-body">
+            <p class="muted">Connect Salesforce with external systems and explore the Salesforce AI ecosystem.</p>
+            <ol class="topic-list">
+              <li>Integration patterns and API fundamentals</li>
+              <li>REST APIs, HTTP callouts and JSON</li>
+              <li>Named Credentials and External Credentials</li>
+              <li>External system integration exercises</li>
+              <li>Introduction to Agentforce</li>
+              <li>Prompt Builder and generative AI use cases</li>
+              <li>Data Cloud fundamentals and Trust Layer concepts</li>
+            </ol>
+            <div class="practice"><strong>Practical lab:</strong> Make a callout to a sample REST API using a secure credential configuration, then explore a simple Agentforce or Prompt Builder use case where org access permits.</div>
+          </div>
+        </article>
+
+        <article class="module">
+          <div class="module-head"><div class="module-number">12</div><div class="module-title"><h3>Final Project, Code Review & Industry Practices</h3><div class="week">Week 12</div></div></div>
+          <div class="module-body">
+            <p class="muted">Bring the development lifecycle together and demonstrate an end-to-end solution.</p>
+            <ol class="topic-list">
+              <li>Requirement analysis and technical design</li>
+              <li>Implementation planning with AI agents</li>
+              <li>Development, testing and debugging</li>
+              <li>Security and performance review</li>
+              <li>Git workflow and deployment</li>
+              <li>Documentation and handover</li>
+              <li>Project presentation and technical Q&A</li>
+            </ol>
+            <div class="practice"><strong>Practical lab:</strong> Complete the final project, prepare a GitHub repository and demonstrate the solution, including the AI-assisted workflow and manual validation.</div>
+          </div>
+        </article>
+      </section>
+
+      <section id="tools" class="panel">
+        <h2>Suggested AI development tools</h2>
+        <p class="muted">Introduce one primary tool for hands-on exercises and demonstrate alternatives where practical. Availability and features may depend on each tool's plan.</p>
+        <div class="tool-list">
+          <div class="tool">
+            <h3>GitHub Copilot</h3>
+            <p>AI coding assistance and agent workflows within supported IDEs.</p>
+            <a href="https://github.com/features/copilot" target="_blank" rel="noopener">Official website ↗</a>
+          </div>
+          <div class="tool">
+            <h3>Claude Code</h3>
+            <p>Agent-based coding, repository understanding and multi-file changes.</p>
+            <a href="https://code.claude.com/" target="_blank" rel="noopener">Official website ↗</a>
+          </div>
+          <div class="tool">
+            <h3>OpenAI Codex</h3>
+            <p>AI coding agent for implementing features, analysing code and fixing issues.</p>
+            <a href="https://openai.com/codex/" target="_blank" rel="noopener">Official website ↗</a>
+          </div>
+        </div>
+        <p class="small-note">AI-generated code must be reviewed, tested and checked against Salesforce security, governor limits and project standards. Never paste credentials, secrets or confidential client data into an AI tool.</p>
+      </section>
+
+      <section id="final-project">
+        <div class="project">
+          <div>
+            <span class="project-label">Level 2 completion project</span>
+            <h2 style="margin-top:12px">AI-Assisted Customer Service Management System</h2>
+            <p>Develop an end-to-end Case Management solution and use an AI coding agent to assist with planning, implementation, testing and documentation.</p>
+            <ul>
+              <li>Custom objects and relationships where required</li>
+              <li>Case creation, updates and assignment functionality</li>
+              <li>LWC frontend and Apex backend</li>
+              <li>REST API integration</li>
+              <li>Asynchronous processing where appropriate</li>
+              <li>Security and permission controls</li>
+              <li>Apex tests and deployment workflow</li>
+              <li>AI-assisted development notes and code review</li>
+            </ul>
+          </div>
+          <div class="project-side">
+            <h3>Required submissions</h3>
+            <ul>
+              <li>GitHub repository with source code</li>
+              <li>Project README and setup guide</li>
+              <li>Technical design summary</li>
+              <li>Test results and evidence</li>
+              <li>AI prompts or task log (excluding secrets)</li>
+              <li>Live demonstration and Q&A</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="assessment" class="panel">
+        <h2>Assessment & evaluation</h2>
+        <p>Use continuous practical assessment so learners demonstrate that they can understand, build, test and explain their solutions.</p>
+        <table class="assessment">
+          <thead><tr><th>Assessment activity</th><th>Weight</th></tr></thead>
+          <tbody>
+            <tr><td>Weekly practical exercises</td><td>20%</td></tr>
+            <tr><td>Level 1 mini project</td><td>15%</td></tr>
+            <tr><td>Level 2 AI-assisted development tasks</td><td>20%</td></tr>
+            <tr><td>Final project</td><td>35%</td></tr>
+            <tr><td>Presentation and technical explanation</td><td>10%</td></tr>
+            <tr class="total"><td>Total</td><td>100%</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="outcomes" class="panel">
+        <h2>Learning outcomes</h2>
+        <div class="two-col">
+          <div class="info-card">
+            <h3>After Level 1, learners can</h3>
+            <ul>
+              <li>Explain core Salesforce platform concepts</li>
+              <li>Configure objects, fields, permissions and flows</li>
+              <li>Write Apex and SOQL</li>
+              <li>Build basic Lightning Web Components</li>
+              <li>Write tests and deploy metadata</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>After Level 2, learners can</h3>
+            <ul>
+              <li>Use Salesforce DX, VS Code and Git</li>
+              <li>Work effectively with AI coding agents</li>
+              <li>Build more advanced Apex and LWC solutions</li>
+              <li>Integrate Salesforce with external APIs</li>
+              <li>Review, test and secure AI-generated code</li>
+              <li>Deliver and explain an end-to-end project</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <p class="small-note">Curriculum note: This is a suggested coaching syllabus. Adjust lesson depth, tool access and project scope to the learners' prior programming experience and the Salesforce org/features available to the cohort. Completion of this programme is not equivalent to a Salesforce certification.</p>
+    </main>
+  </div>
+  <footer class="footer">
+    <strong>Salesforce Developer Academy</strong><br>
+    Learn Salesforce. Build real applications. Develop with AI agents.
+  </footer>
+</body>
+</html>
